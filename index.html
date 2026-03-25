@@ -5,86 +5,156 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 건강지킴이 로봇 해커톤 - 상장 출력기</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Noto Sans KR', sans-serif;
-            background: #f0f2f5;
+            font-family: 'Jua', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 50%, #f3e5f5 100%);
             min-height: 100vh;
+            position: relative;
         }
 
-        /* ===== 입력 폼 영역 (화면용) ===== */
+        /* ===== 배경 장식 - 떠다니는 기어/회로 ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(76,175,80,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(33,150,243,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(156,39,176,0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== 입력 폼 영역 ===== */
         .form-container {
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
             padding: 40px 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .form-header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
+        }
+
+        .form-header .robot-face {
+            font-size: 56px;
+            margin-bottom: 8px;
+            animation: bobble 3s ease-in-out infinite;
+        }
+
+        @keyframes bobble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
 
         .form-header h1 {
-            font-size: 28px;
-            color: #1a1a2e;
-            margin-bottom: 8px;
+            font-size: 32px;
+            color: #2e7d32;
+            margin-bottom: 6px;
+            text-shadow: 2px 2px 0 rgba(46,125,50,0.1);
+        }
+
+        .form-header h1 .highlight {
+            color: #1565c0;
         }
 
         .form-header p {
             color: #666;
-            font-size: 15px;
+            font-size: 16px;
         }
 
+        /* ===== 상 선택 그리드 ===== */
         .award-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
 
         .award-btn {
-            padding: 18px 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
+            padding: 20px 12px;
+            border: 3px solid #e0e0e0;
+            border-radius: 20px;
             background: white;
             cursor: pointer;
             text-align: center;
-            transition: all 0.2s;
-            font-family: 'Noto Sans KR', sans-serif;
+            transition: all 0.25s;
+            font-family: 'Jua', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .award-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px; right: -2px;
+            width: 28px; height: 28px;
+            background: var(--award-color);
+            opacity: 0;
+            border-radius: 0 17px 0 14px;
+            transition: opacity 0.2s;
         }
 
         .award-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            border-color: var(--award-color);
         }
 
         .award-btn.selected {
             border-color: var(--award-color);
             background: var(--award-bg);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
         }
 
-        .award-btn .icon { font-size: 32px; margin-bottom: 6px; }
-        .award-btn .label { font-size: 16px; font-weight: 700; color: #333; }
-        .award-btn .desc { font-size: 12px; color: #888; margin-top: 4px; }
+        .award-btn.selected::before { opacity: 1; }
 
+        .award-btn .icon { font-size: 36px; margin-bottom: 6px; }
+        .award-btn .label { font-size: 18px; color: #333; }
+        .award-btn .desc { font-size: 12px; color: #999; margin-top: 4px; }
+
+        /* ===== 입력 섹션 ===== */
         .input-section {
             background: white;
-            border-radius: 16px;
+            border-radius: 24px;
             padding: 32px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
             margin-bottom: 24px;
+            border: 2px solid #e8f5e9;
+            position: relative;
+        }
+
+        .input-section::before {
+            content: '⚙️';
+            position: absolute;
+            top: -14px;
+            right: 24px;
+            font-size: 28px;
+            animation: spin 8s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         .input-section h3 {
-            font-size: 18px;
-            color: #333;
+            font-size: 20px;
+            color: #2e7d32;
             margin-bottom: 20px;
             padding-bottom: 12px;
-            border-bottom: 2px solid #f0f0f0;
+            border-bottom: 3px dashed #c8e6c9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .form-group {
@@ -93,30 +163,26 @@
 
         .form-group label {
             display: block;
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 15px;
             color: #555;
             margin-bottom: 6px;
         }
 
-        .form-group input, .form-group textarea {
+        .form-group input {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #e8e8e8;
-            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 14px;
             font-size: 15px;
-            font-family: 'Noto Sans KR', sans-serif;
-            transition: border-color 0.2s;
+            font-family: 'Jua', sans-serif;
+            transition: all 0.2s;
+            background: #fafffe;
         }
 
-        .form-group input:focus, .form-group textarea:focus {
+        .form-group input:focus {
             outline: none;
-            border-color: #4a90d9;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 60px;
+            border-color: #66bb6a;
+            box-shadow: 0 0 0 3px rgba(102,187,106,0.15);
         }
 
         .form-row {
@@ -125,61 +191,74 @@
             gap: 16px;
         }
 
+        /* ===== 버튼 ===== */
         .btn-group {
             display: flex;
-            gap: 12px;
+            gap: 14px;
             justify-content: center;
             margin-top: 30px;
         }
 
         .btn {
-            padding: 14px 36px;
+            padding: 16px 40px;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 700;
-            font-family: 'Noto Sans KR', sans-serif;
+            border-radius: 16px;
+            font-size: 17px;
+            font-family: 'Jua', sans-serif;
             cursor: pointer;
             transition: all 0.2s;
+            position: relative;
         }
 
         .btn-preview {
-            background: #4a90d9;
+            background: linear-gradient(135deg, #42a5f5, #1e88e5);
             color: white;
+            box-shadow: 0 4px 14px rgba(30,136,229,0.3);
         }
 
-        .btn-preview:hover { background: #3a7bc8; }
+        .btn-preview:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30,136,229,0.4);
+        }
 
         .btn-print {
-            background: #2ecc71;
+            background: linear-gradient(135deg, #66bb6a, #43a047);
             color: white;
+            box-shadow: 0 4px 14px rgba(67,160,71,0.3);
         }
 
-        .btn-print:hover { background: #27ae60; }
+        .btn-print:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67,160,71,0.4);
+        }
 
         .btn-back {
-            background: #95a5a6;
+            background: linear-gradient(135deg, #bdbdbd, #9e9e9e);
             color: white;
         }
 
-        .btn-back:hover { background: #7f8c8d; }
+        .btn-back:hover { transform: translateY(-2px); }
 
         /* ===== 미리보기 모달 ===== */
         .preview-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0,0,0,0.55);
             z-index: 1000;
             overflow-y: auto;
             padding: 40px 20px;
         }
 
-        .preview-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+        .preview-overlay.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
 
         .preview-wrapper {
             position: relative;
-            max-width: 800px;
+            max-width: 820px;
             width: 100%;
         }
 
@@ -190,69 +269,113 @@
             margin-bottom: 20px;
         }
 
-        /* ===== 상장 (인쇄용 & 미리보기) ===== */
+        /* ===== 상장 디자인 ===== */
         .certificate {
             width: 700px;
             height: 500px;
             margin: 0 auto;
             position: relative;
-            background: white;
+            background: #fffef8;
             overflow: hidden;
-            font-family: 'Noto Serif KR', serif;
+            font-family: 'Jua', sans-serif;
+            border-radius: 8px;
         }
 
-        /* 외곽 테두리 */
+        /* 외곽 둥근 테두리 */
         .cert-border-outer {
             position: absolute;
-            inset: 12px;
-            border: 3px solid var(--cert-primary);
-            border-radius: 4px;
+            inset: 10px;
+            border: 4px solid var(--cert-primary);
+            border-radius: 16px;
         }
 
         .cert-border-inner {
             position: absolute;
-            inset: 20px;
-            border: 1.5px solid var(--cert-primary);
-            border-radius: 2px;
+            inset: 18px;
+            border: 2px dashed var(--cert-primary);
+            border-radius: 12px;
+            opacity: 0.4;
         }
 
-        /* 코너 장식 */
+        /* 코너 로봇/기어 장식 */
         .corner-deco {
             position: absolute;
-            width: 50px;
-            height: 50px;
-            opacity: 0.15;
+            font-size: 22px;
+            opacity: 0.7;
+            z-index: 2;
         }
 
-        .corner-deco::before, .corner-deco::after {
-            content: '';
+        .corner-deco.tl { top: 22px; left: 24px; }
+        .corner-deco.tr { top: 22px; right: 24px; }
+        .corner-deco.bl { bottom: 22px; left: 24px; }
+        .corner-deco.br { bottom: 22px; right: 24px; }
+
+        /* 상단 컬러 리본 */
+        .cert-ribbon {
             position: absolute;
-            background: var(--cert-primary);
-        }
-
-        .corner-deco.tl { top: 26px; left: 26px; }
-        .corner-deco.tr { top: 26px; right: 26px; }
-        .corner-deco.bl { bottom: 26px; left: 26px; }
-        .corner-deco.br { bottom: 26px; right: 26px; }
-
-        .corner-deco.tl::before, .corner-deco.bl::before { width: 50px; height: 3px; top: 0; left: 0; }
-        .corner-deco.tl::after, .corner-deco.tr::after { width: 3px; height: 50px; top: 0; left: 0; }
-        .corner-deco.tr::before, .corner-deco.br::before { width: 50px; height: 3px; top: 0; right: 0; left: auto; }
-        .corner-deco.tr::after { left: auto; right: 0; }
-        .corner-deco.bl::after, .corner-deco.br::after { width: 3px; height: 50px; bottom: 0; top: auto; left: 0; }
-        .corner-deco.br::after { left: auto; right: 0; }
-        .corner-deco.br::before { left: auto; }
-
-        /* 상단 장식 바 */
-        .cert-top-bar {
-            position: absolute;
-            top: 30px;
+            top: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 160px;
-            height: 4px;
+            width: 200px;
+            height: 32px;
             background: var(--cert-primary);
-            border-radius: 2px;
+            border-radius: 0 0 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 13px;
+            letter-spacing: 2px;
+            z-index: 3;
+        }
+
+        /* 회로 패턴 장식 */
+        .circuit-line {
+            position: absolute;
+            background: var(--cert-primary);
+            opacity: 0.06;
+            z-index: 1;
+        }
+
+        .circuit-line.h1 { top: 45px; left: 30px; width: 80px; height: 2px; }
+        .circuit-line.h2 { top: 45px; right: 30px; width: 80px; height: 2px; }
+        .circuit-line.h3 { bottom: 45px; left: 30px; width: 80px; height: 2px; }
+        .circuit-line.h4 { bottom: 45px; right: 30px; width: 80px; height: 2px; }
+        .circuit-line.v1 { top: 45px; left: 30px; width: 2px; height: 40px; }
+        .circuit-line.v2 { top: 45px; right: 30px; width: 2px; height: 40px; }
+        .circuit-line.v3 { bottom: 45px; left: 30px; width: 2px; height: 40px; }
+        .circuit-line.v4 { bottom: 45px; right: 30px; width: 2px; height: 40px; }
+
+        /* 회로 노드 점 */
+        .circuit-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--cert-primary);
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .circuit-dot.d1 { top: 42px; left: 108px; }
+        .circuit-dot.d2 { top: 42px; right: 108px; }
+        .circuit-dot.d3 { bottom: 42px; left: 108px; }
+        .circuit-dot.d4 { bottom: 42px; right: 108px; }
+        .circuit-dot.d5 { top: 83px; left: 27px; }
+        .circuit-dot.d6 { top: 83px; right: 27px; }
+        .circuit-dot.d7 { bottom: 83px; left: 27px; }
+        .circuit-dot.d8 { bottom: 83px; right: 27px; }
+
+        /* 배경 워터마크 */
+        .cert-watermark {
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         /* 콘텐츠 */
@@ -263,59 +386,62 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 16px 40px;
+            padding: 20px 40px;
             text-align: center;
+            z-index: 4;
         }
 
         .cert-award-icon {
-            font-size: 40px;
-            margin-bottom: 4px;
+            font-size: 44px;
+            margin-bottom: 2px;
         }
 
         .cert-title {
-            font-size: 42px;
-            font-weight: 900;
+            font-size: 48px;
             color: var(--cert-primary);
-            letter-spacing: 12px;
-            margin-bottom: 6px;
+            letter-spacing: 14px;
+            margin-bottom: 2px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.05);
         }
 
         .cert-award-name {
             font-size: 20px;
-            font-weight: 700;
             color: var(--cert-secondary);
-            margin-bottom: 16px;
-            letter-spacing: 3px;
+            margin-bottom: 14px;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.03), transparent);
+            padding: 4px 24px;
+            border-radius: 20px;
         }
 
         .cert-divider {
-            width: 80px;
-            height: 2px;
+            width: 60px;
+            height: 3px;
             background: var(--cert-primary);
-            margin-bottom: 18px;
-            opacity: 0.5;
+            margin-bottom: 14px;
+            border-radius: 2px;
+            opacity: 0.4;
         }
 
         .cert-team {
-            font-size: 26px;
-            font-weight: 700;
-            color: #1a1a2e;
-            margin-bottom: 4px;
+            font-size: 28px;
+            color: #2d2d2d;
+            margin-bottom: 2px;
         }
 
         .cert-members {
-            font-size: 15px;
-            color: #444;
-            margin-bottom: 18px;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 16px;
             line-height: 1.6;
         }
 
         .cert-body {
             font-size: 13px;
-            color: #555;
-            line-height: 1.8;
-            max-width: 520px;
-            margin-bottom: 20px;
+            color: #666;
+            line-height: 2;
+            max-width: 500px;
+            margin-bottom: 18px;
             word-break: keep-all;
         }
 
@@ -324,13 +450,12 @@
             align-items: flex-end;
             justify-content: space-between;
             width: 100%;
-            max-width: 520px;
+            max-width: 500px;
         }
 
         .cert-date {
-            font-size: 13px;
-            color: #666;
-            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 14px;
+            color: #777;
         }
 
         .cert-org {
@@ -338,31 +463,19 @@
         }
 
         .cert-org-name {
-            font-size: 15px;
-            font-weight: 700;
+            font-size: 16px;
             color: #333;
         }
 
         .cert-org-sub {
-            font-size: 11px;
-            color: #888;
-            font-family: 'Noto Sans KR', sans-serif;
-        }
-
-        /* 배경 워터마크 */
-        .cert-watermark {
-            position: absolute;
-            font-size: 180px;
-            opacity: 0.03;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
+            font-size: 12px;
+            color: #999;
         }
 
         /* ===== 인쇄 스타일 ===== */
         @media print {
-            body { background: white; }
+            body { background: white !important; }
+            body::before { display: none; }
             .form-container, .preview-toolbar { display: none !important; }
             .preview-overlay {
                 display: flex !important;
@@ -385,7 +498,7 @@
         @media (max-width: 600px) {
             .award-grid { grid-template-columns: repeat(2, 1fr); }
             .form-row { grid-template-columns: 1fr; }
-            .certificate { transform: scale(0.85); transform-origin: top center; }
+            .certificate { transform: scale(0.75); transform-origin: top center; }
         }
     </style>
 </head>
@@ -394,8 +507,9 @@
 <!-- ===== 입력 폼 ===== -->
 <div class="form-container" id="formContainer">
     <div class="form-header">
-        <h1>AI 건강지킴이 로봇 해커톤</h1>
-        <p>상장 출력 시스템 — 상을 선택하고 팀 정보를 입력하세요</p>
+        <div class="robot-face">🤖</div>
+        <h1>AI <span class="highlight">건강지킴이</span> 로봇 해커톤</h1>
+        <p>상장 출력 시스템 — 상을 선택하고 팀 정보를 입력하세요!</p>
     </div>
 
     <!-- 상 선택 -->
@@ -434,7 +548,7 @@
 
     <!-- 팀 정보 입력 -->
     <div class="input-section">
-        <h3>팀 정보 입력</h3>
+        <h3>🔧 팀 정보 입력</h3>
         <div class="form-row">
             <div class="form-group">
                 <label for="teamName">팀 이름</label>
@@ -450,14 +564,14 @@
             <input type="text" id="members" placeholder="예: 김민수, 이지은, 박서준, 최하늘">
         </div>
         <div class="form-group">
-            <label for="orgName">수여 기관/교사명</label>
+            <label for="orgName">수여 기관 / 교사명</label>
             <input type="text" id="orgName" placeholder="예: ○○초등학교 / 홍길동 선생님">
         </div>
     </div>
 
     <div class="btn-group">
-        <button class="btn btn-preview" onclick="showPreview()">미리보기</button>
-        <button class="btn btn-print" onclick="printCert()">바로 인쇄</button>
+        <button class="btn btn-preview" onclick="showPreview()">👀 미리보기</button>
+        <button class="btn btn-print" onclick="printCert()">🖨️ 바로 인쇄</button>
     </div>
 </div>
 
@@ -477,63 +591,68 @@
     const AWARDS = {
         grand: {
             icon: '🏆',
-            name: '대 상',
             label: '대상',
-            primary: '#B8860B',
+            primary: '#C49000',
             secondary: '#DAA520',
-            watermark: '🏆',
+            watermark: '🤖',
+            ribbon: 'AI HACKATHON GRAND PRIZE',
+            corners: ['⚙️', '🔩', '🔋', '⚙️'],
             body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 이미지 분류, 비디오 감지, 음성인식 등 멀티모달 AI 기술을 탁월하게 융합하고, 팀워크와 창의성 모두에서 가장 뛰어난 성과를 보여 대상을 수여합니다.'
         },
         creative: {
             icon: '💡',
-            name: '참 신 상',
             label: '참신상',
             primary: '#9C27B0',
             secondary: '#AB47BC',
             watermark: '💡',
-            body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 남다른 시각으로 문제를 바라보고, 독창적인 AI 활용 아이디어와 기발한 로봇 기능 설계로 팀별 발표에서 가장 참신한 접근을 선보여 참신상을 수여합니다.'
+            ribbon: 'MOST CREATIVE',
+            corners: ['✨', '🔧', '💫', '✨'],
+            body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 남다른 시각으로 문제를 바라보고, 독창적인 AI 활용 아이디어와 기발한 로봇 기능 설계로 가장 참신한 접근을 선보여 참신상을 수여합니다.'
         },
         safety: {
             icon: '🛡️',
-            name: '안 전 상',
             label: '안전상',
             primary: '#0277BD',
             secondary: '#0288D1',
             watermark: '🛡️',
-            body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 AI 오류 가능성을 깊이 고민하고, 데이터 추가 학습과 안전한 AI 원칙을 가장 성실하게 실천하여 신뢰할 수 있는 건강지킴이 로봇을 만들어 안전상을 수여합니다.'
+            ribbon: 'SAFETY FIRST',
+            corners: ['🔒', '⚙️', '🔒', '⚙️'],
+            body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 AI 오류 가능성을 깊이 고민하고, 데이터 추가 학습과 안전한 AI 원칙을 가장 성실하게 실천하여 신뢰할 수 있는 로봇을 만들어 안전상을 수여합니다.'
         },
         teamwork: {
             icon: '🤝',
-            name: '팀 워 크 상',
             label: '팀워크상',
             primary: '#2E7D32',
             secondary: '#388E3C',
             watermark: '🤝',
-            body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 디자이너, AI 개발자, 코더, 테스터 등 각자의 역할을 훌륭히 수행하고, 서로의 의견을 존중하며 최고의 협력으로 프로젝트를 완성하여 팀워크상을 수여합니다.'
+            ribbon: 'BEST TEAMWORK',
+            corners: ['⚙️', '🔩', '⚙️', '🔩'],
+            body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 디자이너, AI 개발자, 코더, 테스터 등 각자의 역할을 훌륭히 수행하고, 최고의 협력으로 프로젝트를 완성하여 팀워크상을 수여합니다.'
         },
         design: {
             icon: '🎨',
-            name: '디 자 인 상',
             label: '디자인상',
             primary: '#D84315',
             secondary: '#E64A19',
             watermark: '🎨',
+            ribbon: 'BEST DESIGN',
+            corners: ['🔧', '✨', '🔧', '✨'],
             body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 블록, 센서, 모터 등을 창의적으로 배치하여 기능성과 심미성을 모두 갖춘 가장 멋진 로봇을 디자인하고 브랜딩하여 디자인상을 수여합니다.'
         },
         challenge: {
             icon: '🚀',
-            name: '도 전 상',
             label: '도전상',
             primary: '#6A1B9A',
             secondary: '#7B1FA2',
             watermark: '🚀',
+            ribbon: 'CHALLENGER',
+            corners: ['⚡', '⚙️', '⚡', '⚙️'],
             body: '위 팀은 AI 건강지킴이 로봇 해커톤에서 어려운 기술적 도전에도 포기하지 않고 끝까지 문제를 해결하려는 열정과 도전 정신을 보여주어 도전상을 수여합니다.'
         }
     };
 
     let selectedAward = null;
 
-    // 오늘 날짜 기본값
     document.getElementById('date').valueAsDate = new Date();
 
     function selectAward(btn) {
@@ -561,17 +680,44 @@
     function buildCertificate(data) {
         const award = AWARDS[data.award];
         if (!award) return '';
+        const c = award.corners;
 
         return `
         <div class="certificate" style="--cert-primary:${award.primary}; --cert-secondary:${award.secondary};">
             <div class="cert-border-outer"></div>
             <div class="cert-border-inner"></div>
-            <div class="corner-deco tl"></div>
-            <div class="corner-deco tr"></div>
-            <div class="corner-deco bl"></div>
-            <div class="corner-deco br"></div>
-            <div class="cert-top-bar"></div>
+
+            <!-- 코너 장식 -->
+            <div class="corner-deco tl">${c[0]}</div>
+            <div class="corner-deco tr">${c[1]}</div>
+            <div class="corner-deco bl">${c[2]}</div>
+            <div class="corner-deco br">${c[3]}</div>
+
+            <!-- 회로 패턴 -->
+            <div class="circuit-line h1"></div>
+            <div class="circuit-line h2"></div>
+            <div class="circuit-line h3"></div>
+            <div class="circuit-line h4"></div>
+            <div class="circuit-line v1"></div>
+            <div class="circuit-line v2"></div>
+            <div class="circuit-line v3"></div>
+            <div class="circuit-line v4"></div>
+            <div class="circuit-dot d1"></div>
+            <div class="circuit-dot d2"></div>
+            <div class="circuit-dot d3"></div>
+            <div class="circuit-dot d4"></div>
+            <div class="circuit-dot d5"></div>
+            <div class="circuit-dot d6"></div>
+            <div class="circuit-dot d7"></div>
+            <div class="circuit-dot d8"></div>
+
+            <!-- 상단 리본 -->
+            <div class="cert-ribbon">${award.ribbon}</div>
+
+            <!-- 워터마크 -->
             <div class="cert-watermark">${award.watermark}</div>
+
+            <!-- 내용 -->
             <div class="cert-content">
                 <div class="cert-award-icon">${award.icon}</div>
                 <div class="cert-title">상 장</div>
@@ -584,7 +730,7 @@
                     <div class="cert-date">${formatDate(data.date)}</div>
                     <div class="cert-org">
                         <div class="cert-org-name">${data.orgName || ''}</div>
-                        <div class="cert-org-sub">AI 건강지킴이 로봇 해커톤</div>
+                        <div class="cert-org-sub">🤖 AI 건강지킴이 로봇 해커톤</div>
                     </div>
                 </div>
             </div>
@@ -592,10 +738,10 @@
     }
 
     function validate() {
-        if (!selectedAward) { alert('상을 선택해주세요.'); return false; }
+        if (!selectedAward) { alert('상을 선택해주세요!'); return false; }
         const data = getFormData();
-        if (!data.teamName) { alert('팀 이름을 입력해주세요.'); return false; }
-        if (!data.members) { alert('팀원 이름을 입력해주세요.'); return false; }
+        if (!data.teamName) { alert('팀 이름을 입력해주세요!'); return false; }
+        if (!data.members) { alert('팀원 이름을 입력해주세요!'); return false; }
         return true;
     }
 
@@ -618,7 +764,6 @@
         setTimeout(() => window.print(), 300);
     }
 
-    // ESC로 닫기
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') closePreview();
     });
